@@ -1,0 +1,48 @@
+[package]
+name = "fogbreak-pdf"
+description = "Fogbreak PDF in the browser (Tidal Strata white-label overlay wrapping the full PDF workbench UI on wasm32)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "fogbreak-pdf"
+path = "src/main.rs"
+
+[dependencies]
+pdfcraft-ui-egui = { workspace = true }
+pdfcraft-engine = { workspace = true }
+craft = { workspace = true, features = ["automation", "platform-browser", "ui", "window"] }
+eframe = { workspace = true, features = ["default_fonts", "glow", "persistence", "accesskit"] }
+egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window",
+  "Document",
+  "Element",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "HtmlAnchorElement",
+  "Blob",
+  "BlobPropertyBag",
+  "Url",
+  "Location",
+  "UrlSearchParams",
+  "Response",
+  "Event",
+  "EventTarget",
+  "CustomEvent",
+  "CustomEventInit",
+  "MediaQueryList",
+  "CssStyleDeclaration",
+] }

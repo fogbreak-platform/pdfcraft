@@ -1,6 +1,6 @@
 [package]
 name = "pdfcraft-ocr-worker"
-description = "PdfCraft in the browser: the Web Worker that recognises text (wasm32; trunk builds it with pdfcraft-web)"
+description = "Fogbreak PDF in the browser: the Web Worker that recognises text (wasm32; trunk builds it with browser build)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

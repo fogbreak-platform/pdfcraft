@@ -1,13 +1,13 @@
-//! The ArtCraft mark and wordmarks, drawn from the SVGs in `docs/brand/` exactly as shipped (AGENTS.md §1.2: the
-//! logos are used unmodified). The pictures come from the framework's SVG source, which bounds the decode and draws
-//! nothing for bytes it cannot read.
+//! Clean-room application mark drawn with Tidal Strata vector geometry.
 
-use craft::ui::contract::Show as _;
-use craft::ui::display::{Picture, PictureSize};
+use craft::ui::display::PictureSize;
 
-const MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.svg");
-
-/// The square ArtCraft mark at `size`.
+/// Clean geometric mark placeholder at `size`.
 pub(crate) fn mark(ui: &mut egui::Ui, size: PictureSize) {
-    let _ = Picture::svg("ArtCraft".to_string(), MARK).extent(size).show(ui);
+    let side = match size {
+        PictureSize::Thumb(_) => 24.0,
+        _ => 20.0,
+    };
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::hover());
+    ui.painter().rect_filled(rect, 5.0, egui::Color32::from_rgb(0x08, 0x7f, 0x9c));
 }
